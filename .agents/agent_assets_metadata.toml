@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "LjfOpAIC5ICCMmIYoceNQ"
+uri = "file://artifacts/tiwari-trading/src/assets/images/onion.png"
+type = "image"
+title = "Onion fields"
+
+[[generated]]
+id = "04J5gmdW5tBO97Kz605lP"
+uri = "file://artifacts/tiwari-trading/src/assets/images/chilli.png"
+type = "image"
+title = "Green chilli harvest"
+
+[[generated]]
+id = "623AWH1yMuNmTgZkps5Yb"
+uri = "file://artifacts/tiwari-trading/src/assets/images/millet.png"
+type = "image"
+title = "Millet grains"
+
+[[generated]]
+id = "evZ5gjwY82a_70WZAicqB"
+uri = "file://artifacts/tiwari-trading/src/assets/images/ginger.png"
+type = "image"
+title = "Fresh ginger"
+
+[[generated]]
+id = "t9iwawcEo9OaDgYW6qY6e"
+uri = "file://artifacts/tiwari-trading/src/assets/images/garlic.png"
+type = "image"
+title = "Garlic bundles"
+
+[[generated]]
+id = "zUNAO_XJWVDF4lTdFWZHY"
+uri = "file://artifacts/tiwari-trading/src/assets/images/export.png"
+type = "image"
+title = "Export shipping"
