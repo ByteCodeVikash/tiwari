@@ -236,37 +236,42 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section id="home" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-28 pb-12">
+
+        {/* Background slideshow */}
         {slideImages.map((img, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ 
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{
               opacity: index === currentSlide ? 1 : 0,
-              scale: index === currentSlide ? 1 : 1.05
+              scale: index === currentSlide ? 1 : 1.06
             }}
-            transition={{ duration: 1.5 }}
+            transition={{ duration: 1.6 }}
             className="absolute inset-0 z-0"
           >
-            <div className="absolute inset-0 bg-secondary/70 z-10" />
             <img src={img} alt="Hero Background" className="w-full h-full object-cover" />
           </motion.div>
         ))}
 
-        <div className="relative z-20 text-center px-4 max-w-5xl mx-auto">
+        {/* Single persistent dark overlay — outside the loop for consistent depth */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-secondary/85 via-secondary/70 to-secondary/80" />
 
-          {/* Top trade badge strip */}
+        {/* Hero content */}
+        <div className="relative z-20 text-center px-5 sm:px-8 max-w-5xl mx-auto w-full flex flex-col items-center">
+
+          {/* Trade badges */}
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.7 }}
-            className="flex items-center justify-center gap-3 mb-8 flex-wrap"
+            className="flex items-center justify-center gap-3 mb-10 flex-wrap"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/60 bg-primary/15 backdrop-blur-sm text-white text-sm font-semibold tracking-wide">
+            <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/70 bg-primary/20 backdrop-blur-sm text-white text-sm font-bold tracking-wide shadow-md">
               🇮🇳 Domestic Supply Across India
             </span>
-            <span className="text-white/40 text-lg hidden sm:inline">•</span>
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white text-sm font-semibold tracking-wide">
+            <span className="w-1.5 h-1.5 rounded-full bg-white/40 hidden sm:block shrink-0" />
+            <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-white/40 bg-white/10 backdrop-blur-sm text-white text-sm font-bold tracking-wide shadow-md">
               🌍 International Export Worldwide
             </span>
           </motion.div>
@@ -282,43 +287,44 @@ export default function Home() {
             <span className="text-primary">Global Markets</span>
           </motion.h1>
 
-          {/* Subheading */}
+          {/* Subheading — bolder, larger, high-contrast */}
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.8 }}
-            className="text-base sm:text-lg md:text-xl text-primary font-semibold mb-4 tracking-wide uppercase"
+            className="text-sm sm:text-base md:text-lg lg:text-xl font-extrabold text-primary tracking-widest uppercase mb-6"
+            style={{ textShadow: '0 2px 10px rgba(0,0,0,0.6)' }}
           >
-            Premium Agricultural Products &nbsp;|&nbsp; Domestic Supply Across India &amp; Export Worldwide
+            Premium Agricultural Products&ensp;|&ensp;Domestic Supply Across India &amp; Export Worldwide
           </motion.p>
 
           {/* Trade description */}
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-base md:text-lg text-white/80 mb-10 max-w-3xl mx-auto leading-relaxed font-light"
+            className="text-base md:text-lg text-white/85 mb-10 max-w-2xl mx-auto leading-relaxed"
           >
             We deal in both Domestic and International Trade — delivering quality products across India and exporting to global markets with trust and reliability.
           </motion.p>
 
-          {/* CTA Buttons */}
+          {/* CTA Buttons — both solid filled for strong visual parity */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65, duration: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 w-full max-w-sm sm:max-w-none"
           >
             <a
               href="#contact"
-              className="w-full sm:w-auto bg-primary text-secondary hover:bg-primary/90 px-8 py-4 rounded-sm font-bold text-lg transition-all duration-300 flex items-center justify-center group shadow-lg hover:shadow-primary/30 hover:shadow-xl"
+              className="bg-primary text-secondary hover:bg-primary/90 px-10 py-4 rounded-sm font-bold text-lg transition-all duration-300 flex items-center justify-center group shadow-xl"
             >
               Get Quote
               <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
             </a>
             <a
               href="#contact"
-              className="w-full sm:w-auto border-2 border-white text-white hover:bg-white hover:text-secondary px-8 py-4 rounded-sm font-bold text-lg transition-all duration-300 flex items-center justify-center"
+              className="bg-white text-secondary hover:bg-white/90 px-10 py-4 rounded-sm font-bold text-lg transition-all duration-300 flex items-center justify-center shadow-xl"
             >
               Contact Us
             </a>
@@ -329,7 +335,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 0.8 }}
-            className="flex items-center justify-center gap-2 mt-12"
+            className="flex items-center justify-center gap-2 mt-10"
           >
             {slideImages.map((_, i) => (
               <button
