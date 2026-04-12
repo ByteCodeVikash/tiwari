@@ -152,7 +152,6 @@ export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState(categories[0]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -332,88 +331,102 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Products Showcase - Complete Rebuild */}
+      {/* Products Showcase - Full Portfolio Grid */}
       <section id="products" className="py-24 bg-muted">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-16">
             <h4 className="text-primary font-bold tracking-wider uppercase mb-2">Our Offerings</h4>
-            <h2 className="text-4xl font-bold text-secondary mb-4">Product Portfolio</h2>
-            <p className="text-muted-foreground text-lg">Meticulously selected, sorted, and packed to meet the highest international standards.</p>
+            <h2 className="text-4xl font-bold text-secondary mb-4">Complete Product Portfolio</h2>
+            <p className="text-muted-foreground text-lg">12 categories. 100+ products. All meticulously sourced, graded, and exported to global markets. Click any product to inquire directly.</p>
           </div>
 
-          <div className="flex flex-col border border-border bg-white rounded-sm shadow-sm overflow-hidden">
-            {/* Category Navigator */}
-            <div className="flex overflow-x-auto border-b border-border hide-scrollbar bg-secondary/5">
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => setActiveCategory(category)}
-                  className={`whitespace-nowrap px-6 py-4 font-semibold text-sm transition-colors border-b-2 ${
-                    activeCategory.id === category.id 
-                      ? 'border-primary text-secondary bg-white' 
-                      : 'border-transparent text-muted-foreground hover:text-secondary hover:bg-white/50'
-                  }`}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+            {categories.map((category, catIndex) => (
+              <motion.div
+                key={category.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: (catIndex % 3) * 0.08 }}
+                className="bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col border border-border"
+              >
+                {/* Category Image */}
+                <div className="relative h-52 overflow-hidden shrink-0">
+                  <img
+                    src={category.img}
+                    alt={category.name}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-secondary/85 via-secondary/30 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <h3 className="text-xl font-bold text-white leading-tight">{category.name}</h3>
+                  </div>
+                </div>
 
-            {/* Active Category Display */}
-            <div className="p-6 md:p-8 lg:p-12">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeCategory.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start"
-                >
-                  <div className="w-full lg:w-2/5 shrink-0">
-                    <div className="relative aspect-4/3 rounded-sm overflow-hidden shadow-md group">
-                      <img 
-                        src={activeCategory.img} 
-                        alt={activeCategory.name} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 to-transparent opacity-60" />
+                {/* Category Content */}
+                <div className="p-6 flex flex-col flex-1">
+                  <p className="text-muted-foreground text-sm mb-5 leading-relaxed border-b border-border pb-5">{category.desc}</p>
+
+                  {/* All Products — every item visible, every item clickable */}
+                  <div className="mb-5">
+                    <p className="text-xs font-bold uppercase tracking-widest text-secondary/60 mb-3 flex items-center gap-1.5">
+                      <PackageCheck size={13} className="text-primary" />
+                      Available Products — Click to Inquire
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {category.products.map((product) => (
+                        <a
+                          key={product}
+                          href={`https://wa.me/918319054504?text=${encodeURIComponent(`Hello, I want to inquire about ${product} export from Tiwari Trading Company. Please share details, pricing, minimum order quantity, and availability.`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold border border-primary/35 text-secondary bg-primary/5 rounded-full hover:bg-primary hover:text-white hover:border-primary transition-all duration-200 group"
+                        >
+                          {product}
+                          <ChevronRight size={11} className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all" />
+                        </a>
+                      ))}
                     </div>
                   </div>
-                  
-                  <div className="w-full lg:w-3/5">
-                    <h3 className="text-3xl font-bold text-secondary mb-4">{activeCategory.name}</h3>
-                    <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                      {activeCategory.desc}
-                    </p>
-                    
-                    <div className="mb-8">
-                      <h4 className="text-sm font-bold uppercase tracking-wider text-secondary mb-4 flex items-center">
-                        <PackageCheck size={18} className="mr-2 text-primary" />
-                        Available Commodities
-                      </h4>
-                      <div className="flex flex-wrap gap-3">
-                        {activeCategory.products.map(product => (
-                          <span 
-                            key={product} 
-                            className="px-4 py-2 border border-primary/30 bg-primary/5 text-secondary rounded-full text-sm font-medium hover:border-primary hover:bg-primary/10 transition-colors"
-                          >
-                            {product}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    
-                    <a 
-                      href="#contact" 
-                      className="inline-flex items-center px-6 py-3 bg-secondary text-white rounded-sm font-semibold hover:bg-primary hover:text-secondary transition-colors group"
+
+                  {/* Category-level WhatsApp CTA */}
+                  <div className="mt-auto pt-4 border-t border-border">
+                    <a
+                      href={`https://wa.me/918319054504?text=${encodeURIComponent(`Hello, I want to inquire about ${category.name} export products from Tiwari Trading Company. Please share your complete product list, pricing, and export terms.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between w-full text-secondary font-semibold text-sm hover:text-primary transition-colors group"
                     >
-                      Inquire Now
-                      <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                      <span>Inquire About {category.name}</span>
+                      <span className="flex items-center gap-1 text-[#25D366]">
+                        <FaWhatsapp size={16} />
+                        <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                      </span>
                     </a>
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="text-center mt-14">
+            <p className="text-muted-foreground mb-6 text-lg">Looking for a specific product not listed above?</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href={`https://wa.me/918319054504?text=${encodeURIComponent('Hello, I want to inquire about agricultural export products from Tiwari Trading Company. Please share your full product catalog, pricing, and export terms.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold rounded-sm text-lg transition-colors shadow-md"
+              >
+                <FaWhatsapp size={22} /> Chat on WhatsApp
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary hover:bg-secondary/90 text-white font-bold rounded-sm text-lg transition-colors shadow-md"
+              >
+                Send Inquiry Form <ChevronRight size={20} />
+              </a>
             </div>
           </div>
         </div>
@@ -700,7 +713,7 @@ export default function Home() {
               <ul className="space-y-3">
                 {categories.slice(0, 6).map((cat) => (
                   <li key={cat.id}>
-                    <a href="#products" onClick={() => setActiveCategory(cat)} className="hover:text-primary transition-colors flex items-center">
+                    <a href="#products" className="hover:text-primary transition-colors flex items-center">
                       <ChevronRight size={16} className="mr-2" /> {cat.name}
                     </a>
                   </li>
