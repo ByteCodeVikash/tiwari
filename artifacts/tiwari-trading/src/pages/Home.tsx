@@ -10,7 +10,10 @@ import {
   PackageCheck, 
   Leaf,
   Menu,
-  X
+  X,
+  CreditCard,
+  FileText,
+  Handshake
 } from 'lucide-react';
 import { FaWhatsapp, FaFacebookF, FaLinkedinIn, FaInstagram } from 'react-icons/fa';
 
@@ -21,20 +24,135 @@ import gingerImg from '../assets/images/ginger.png';
 import garlicImg from '../assets/images/garlic.png';
 import exportImg from '../assets/images/export.png';
 
+// New Category Images
+import cerealsImg from '../assets/images/cereals.png';
+import spicesImg from '../assets/images/spices.png';
+import oilseedsImg from '../assets/images/oilseeds.png';
+import fruitsImg from '../assets/images/fruits.png';
+import vegetablesImg from '../assets/images/vegetables.png';
+import plantationImg from '../assets/images/plantation.png';
+import sugarImg from '../assets/images/sugar.png';
+import nutsImg from '../assets/images/nuts.png';
+import marineImg from '../assets/images/marine.png';
+import processedImg from '../assets/images/processed.png';
+import fibresImg from '../assets/images/fibres.png';
+import herbalImg from '../assets/images/herbal.png';
+
 const slideImages = [onionImg, chilliImg, milletImg, gingerImg, garlicImg];
 
-const products = [
-  { id: 1, name: 'Premium Onion', desc: 'Fresh, pungent, and long-lasting Indian onions sourced from the finest farms.', img: onionImg },
-  { id: 2, name: 'Green Chilli', desc: 'Spicy, crisp green chillies packed with flavor and vibrant color.', img: chilliImg },
-  { id: 3, name: 'Millets', desc: 'Nutrient-dense, gluten-free millets including Pearl and Finger millet varieties.', img: milletImg },
-  { id: 4, name: 'Fresh Ginger', desc: 'Aromatic ginger roots with optimal maturity, perfect for culinary and medicinal use.', img: gingerImg },
-  { id: 5, name: 'Garlic Bundles', desc: 'Strong, flavorful white garlic with large cloves and extended shelf life.', img: garlicImg },
+const categories = [
+  {
+    id: 'cereals',
+    name: 'Cereals & Pulses',
+    desc: "Premium graded grains and pulses sourced from India's finest agricultural belts, processed and packed to meet international phytosanitary standards.",
+    img: cerealsImg,
+    products: ['Basmati Rice', 'Non-Basmati Rice', 'Wheat', 'Maize', 'Sorghum', 'Bajra', 'Ragi', 'Chickpeas', 'Tur Dal', 'Moong Dal', 'Urad Dal', 'Masoor Dal', 'Green Peas']
+  },
+  {
+    id: 'spices',
+    name: 'Spices & Condiments',
+    desc: "Aromatic Indian spices packed with natural oils and flavor — sourced directly from spice-growing regions and exported to global markets.",
+    img: spicesImg,
+    products: ['Red Chilli', 'Turmeric', 'Cumin', 'Coriander', 'Black Pepper', 'Cardamom', 'Ginger', 'Garlic', 'Mustard Seeds', 'Fenugreek', 'Fennel Seeds', 'Masala Blends']
+  },
+  {
+    id: 'oilseeds',
+    name: 'Oilseeds & Oils',
+    desc: "High-quality oilseeds and oil products processed under hygienic conditions, offering superior oil content and shelf life for global buyers.",
+    img: oilseedsImg,
+    products: ['Soybean', 'Groundnut', 'Sesame Seeds', 'Sunflower Seeds', 'Mustard Seeds', 'Castor Seeds', 'Oil Cakes & Meals', 'Refined Vegetable Oils']
+  },
+  {
+    id: 'fruits',
+    name: 'Fresh Fruits',
+    desc: "Fresh and dried tropical and subtropical fruits, meticulously sorted and cold-chain shipped to retain premium quality and taste.",
+    img: fruitsImg,
+    products: ['Alphonso Mango', 'Thompson Grapes', 'Pomegranate', 'Banana', 'Apple', 'Guava', 'Papaya', 'Citrus Fruits', 'Medjool Dates', 'Raisins', 'Mixed Dried Fruits']
+  },
+  {
+    id: 'vegetables',
+    name: 'Fresh Vegetables',
+    desc: "Farm-fresh vegetables sorted, graded, and packaged under strict quality control for export to demanding international markets.",
+    img: vegetablesImg,
+    products: ['Onion', 'Potato', 'Tomato', 'Okra', 'French Beans', 'Green Peas', 'Cabbage', 'Cauliflower', 'Brinjal', 'Carrot', 'Pumpkin', 'Frozen Mixed Vegetables']
+  },
+  {
+    id: 'plantation',
+    name: 'Plantation & Beverages',
+    desc: "India's finest plantation produce including premium teas, aromatic coffees, and tropical crops exported to beverage and processing industries worldwide.",
+    img: plantationImg,
+    products: ['Assam Tea', 'South Indian Coffee', 'Natural Rubber', 'Cocoa Beans', 'Arecanut', 'Betel Leaf']
+  },
+  {
+    id: 'sugar',
+    name: 'Sugar Products',
+    desc: "Indian sugar products of consistent quality and specification, available in bulk shipments for food processing and direct consumption markets.",
+    img: sugarImg,
+    products: ['White Refined Sugar', 'Raw Sugar (ICUMSA 150)', 'Jaggery (Gur)', 'Molasses']
+  },
+  {
+    id: 'nuts',
+    name: 'Nuts & Dry Fruits',
+    desc: "Premium quality nuts and dry fruits processed to international food safety standards, packed to preserve freshness and extend shelf life.",
+    img: nutsImg,
+    products: ['Cashew Kernels (W-180 to W-450)', 'Bold Groundnuts', 'Natural Almonds', 'Pistachios', 'Mixed Dry Fruits']
+  },
+  {
+    id: 'marine',
+    name: 'Animal & Marine Products',
+    desc: "Certified Halal and export-grade animal and marine products processed in APEDA/EIC approved facilities and shipped with full documentation.",
+    img: marineImg,
+    products: ['Buffalo Meat (Frozen/Chilled)', 'Poultry Products', 'Dairy Products', 'Eggs', 'Fresh & Frozen Fish', 'Shrimp & Prawns', 'Marine Products']
+  },
+  {
+    id: 'processed',
+    name: 'Processed Foods',
+    desc: "Value-added Indian processed food products catering to the growing global demand for authentic Indian flavors in convenient packaging.",
+    img: processedImg,
+    products: ['Mango Pulp & Concentrate', 'Fruit Juices', 'Indian Pickles', 'Sauces & Pastes', 'Ready-to-Eat Meals', 'Snacks & Namkeen', 'Bakery Products', 'Chocolates & Confectionery', 'Instant Mixes']
+  },
+  {
+    id: 'fibres',
+    name: 'Fibres',
+    desc: "Natural fibres directly from India's cotton and jute belts — exported in bulk to textile industries, packaging manufacturers, and coir product makers globally.",
+    img: fibresImg,
+    products: ['Raw Cotton', 'Cotton Bales', 'Jute & Jute Products', 'Coir Fibre', 'Coir Yarn']
+  },
+  {
+    id: 'herbal',
+    name: 'Floriculture & Herbal',
+    desc: "India's rich botanical heritage — from fresh floriculture exports to high-value herbal extracts and Ayurvedic raw materials in demand globally.",
+    img: herbalImg,
+    products: ['Fresh Cut Flowers', 'Rose Petals', 'Herbal Extracts', 'Dried Herbs', 'Moringa Products', 'Neem Products', 'Ayurvedic Herbs']
+  }
+];
+
+const countries = [
+  { name: 'USA', flag: '🇺🇸' },
+  { name: 'UAE', flag: '🇦🇪' },
+  { name: 'China', flag: '🇨🇳' },
+  { name: 'Singapore', flag: '🇸🇬' },
+  { name: 'Saudi Arabia', flag: '🇸🇦' },
+  { name: 'Malaysia', flag: '🇲🇾' },
+  { name: 'Vietnam', flag: '🇻🇳' },
+  { name: 'Nepal', flag: '🇳🇵' },
+  { name: 'Indonesia', flag: '🇮🇩' },
+  { name: 'Australia', flag: '🇦🇺' },
+  { name: 'Belgium', flag: '🇧🇪' },
+  { name: 'Brazil', flag: '🇧🇷' },
+  { name: 'Hong Kong', flag: '🇭🇰' },
+  { name: 'Bangladesh', flag: '🇧🇩' },
+  { name: 'Netherlands', flag: '🇳🇱' },
+  { name: 'Sri Lanka', flag: '🇱🇰' },
+  { name: 'South Africa', flag: '🇿🇦' },
+  { name: 'United Kingdom', flag: '🇬🇧' }
 ];
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState(categories[0]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -49,24 +167,44 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  const WHATSAPP_NUMBER = '919876543210';
+  const PHONE_NUMBER = '+919238478582';
+  const WHATSAPP_NUMBER = '918319054504';
   const WHATSAPP_MESSAGE = encodeURIComponent('Hello, I want to inquire about your agricultural export products (Onion, Green Chilli, Millets, Ginger, Garlic). Please share details.');
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
+  const phoneUrl = `tel:${PHONE_NUMBER}`;
+
+  const navLinks = [
+    { name: 'Home', id: 'home' },
+    { name: 'About', id: 'about' },
+    { name: 'Products', id: 'products' },
+    { name: 'Global Presence', id: 'global-presence' },
+    { name: 'Why Us', id: 'why-us' },
+    { name: 'Services', id: 'services' },
+    { name: 'Payment Terms', id: 'payment-terms' },
+    { name: 'Contact', id: 'contact' }
+  ];
 
   return (
     <div className="font-sans min-h-screen bg-background">
       {/* Navigation */}
       <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-secondary py-3 shadow-lg' : 'bg-transparent py-5'}`}>
         <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
-          <a href="#" className="text-2xl font-bold text-white tracking-wider">
-            Tiwari Trading Co.
+          <a href="#" className="text-2xl font-bold text-white tracking-wider shrink-0">
+            Tiwari Trading
           </a>
-          <div className="hidden md:flex space-x-8 items-center">
-            {['Home', 'About', 'Products', 'Why Us', 'Services', 'Contact'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="text-white/90 hover:text-primary transition-colors text-sm font-medium uppercase tracking-wide">
-                {item}
+          <div className="hidden xl:flex space-x-6 items-center">
+            {navLinks.map((item) => (
+              <a key={item.name} href={`#${item.id}`} className="text-white/90 hover:text-primary transition-colors text-sm font-medium uppercase tracking-wide">
+                {item.name}
               </a>
             ))}
+          </div>
+          <div className="hidden md:flex xl:hidden space-x-4 items-center">
+             <a href="#products" className="text-white/90 hover:text-primary transition-colors text-sm font-medium uppercase tracking-wide">Products</a>
+             <a href="#contact" className="text-white/90 hover:text-primary transition-colors text-sm font-medium uppercase tracking-wide">Contact</a>
+             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-white p-2 ml-4">
+              <Menu size={24} />
+            </button>
           </div>
           <div className="md:hidden">
             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-white p-2">
@@ -81,16 +219,16 @@ export default function Home() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="absolute top-full left-0 w-full bg-secondary shadow-xl flex flex-col p-4 space-y-4 md:hidden"
+              className="absolute top-full left-0 w-full bg-secondary shadow-xl flex flex-col p-4 xl:hidden max-h-[80vh] overflow-y-auto"
             >
-              {['Home', 'About', 'Products', 'Why Us', 'Services', 'Contact'].map((item) => (
+              {navLinks.map((item) => (
                 <a 
-                  key={item} 
-                  href={`#${item.toLowerCase().replace(' ', '-')}`} 
+                  key={item.name} 
+                  href={`#${item.id}`} 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-white hover:text-primary text-lg font-medium py-2 border-b border-white/10"
+                  className="text-white hover:text-primary text-lg font-medium py-3 border-b border-white/10"
                 >
-                  {item}
+                  {item.name}
                 </a>
               ))}
             </motion.div>
@@ -143,8 +281,8 @@ export default function Home() {
               Get Quote
               <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
             </a>
-            <a href="#about" className="w-full sm:w-auto border-2 border-white text-white hover:bg-white hover:text-secondary px-8 py-4 rounded-sm font-semibold text-lg transition-colors flex items-center justify-center">
-              Discover More
+            <a href="#products" className="w-full sm:w-auto border-2 border-white text-white hover:bg-white hover:text-secondary px-8 py-4 rounded-sm font-semibold text-lg transition-colors flex items-center justify-center">
+              Our Products
             </a>
           </motion.div>
         </div>
@@ -185,7 +323,7 @@ export default function Home() {
                   <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Years Experience</p>
                 </div>
                 <div>
-                  <h3 className="text-4xl font-bold text-secondary mb-1">50+</h3>
+                  <h3 className="text-4xl font-bold text-secondary mb-1">18+</h3>
                   <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Countries Served</p>
                 </div>
               </div>
@@ -194,41 +332,124 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Products Showcase */}
+      {/* Products Showcase - Complete Rebuild */}
       <section id="products" className="py-24 bg-muted">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <h4 className="text-primary font-bold tracking-wider uppercase mb-2">Our Offerings</h4>
-            <h2 className="text-4xl font-bold text-secondary mb-4">Premium Commodities</h2>
+            <h2 className="text-4xl font-bold text-secondary mb-4">Product Portfolio</h2>
             <p className="text-muted-foreground text-lg">Meticulously selected, sorted, and packed to meet the highest international standards.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product, index) => (
-              <motion.div 
-                key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={product.img} 
-                    alt={product.name} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                    <a href="#contact" className="text-primary font-semibold flex items-center hover:text-white transition-colors">
-                      Inquire Now <ChevronRight size={18} className="ml-1" />
+          <div className="flex flex-col border border-border bg-white rounded-sm shadow-sm overflow-hidden">
+            {/* Category Navigator */}
+            <div className="flex overflow-x-auto border-b border-border hide-scrollbar bg-secondary/5">
+              {categories.map((category) => (
+                <button
+                  key={category.id}
+                  onClick={() => setActiveCategory(category)}
+                  className={`whitespace-nowrap px-6 py-4 font-semibold text-sm transition-colors border-b-2 ${
+                    activeCategory.id === category.id 
+                      ? 'border-primary text-secondary bg-white' 
+                      : 'border-transparent text-muted-foreground hover:text-secondary hover:bg-white/50'
+                  }`}
+                >
+                  {category.name}
+                </button>
+              ))}
+            </div>
+
+            {/* Active Category Display */}
+            <div className="p-6 md:p-8 lg:p-12">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCategory.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start"
+                >
+                  <div className="w-full lg:w-2/5 shrink-0">
+                    <div className="relative aspect-4/3 rounded-sm overflow-hidden shadow-md group">
+                      <img 
+                        src={activeCategory.img} 
+                        alt={activeCategory.name} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 to-transparent opacity-60" />
+                    </div>
+                  </div>
+                  
+                  <div className="w-full lg:w-3/5">
+                    <h3 className="text-3xl font-bold text-secondary mb-4">{activeCategory.name}</h3>
+                    <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+                      {activeCategory.desc}
+                    </p>
+                    
+                    <div className="mb-8">
+                      <h4 className="text-sm font-bold uppercase tracking-wider text-secondary mb-4 flex items-center">
+                        <PackageCheck size={18} className="mr-2 text-primary" />
+                        Available Commodities
+                      </h4>
+                      <div className="flex flex-wrap gap-3">
+                        {activeCategory.products.map(product => (
+                          <span 
+                            key={product} 
+                            className="px-4 py-2 border border-primary/30 bg-primary/5 text-secondary rounded-full text-sm font-medium hover:border-primary hover:bg-primary/10 transition-colors"
+                          >
+                            {product}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    <a 
+                      href="#contact" 
+                      className="inline-flex items-center px-6 py-3 bg-secondary text-white rounded-sm font-semibold hover:bg-primary hover:text-secondary transition-colors group"
+                    >
+                      Inquire Now
+                      <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
                     </a>
                   </div>
-                </div>
-                <div className="p-8">
-                  <h3 className="text-2xl font-bold text-secondary mb-3">{product.name}</h3>
-                  <p className="text-muted-foreground line-clamp-3">{product.desc}</p>
-                </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* NEW SECTION: GLOBAL PRESENCE */}
+      <section id="global-presence" className="py-24 bg-secondary text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="world-map" width="100" height="100" patternUnits="userSpaceOnUse">
+                <circle cx="50" cy="50" r="1" fill="currentColor"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#world-map)"/>
+          </svg>
+        </div>
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h4 className="text-primary font-bold tracking-wider uppercase mb-2">Our Global Footprint</h4>
+            <h2 className="text-4xl font-bold mb-4">Delivering to 18+ Countries Worldwide</h2>
+            <p className="text-white/70 text-lg">A trusted export partner spanning across continents, committed to timely deliveries.</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {countries.map((country, index) => (
+              <motion.div 
+                key={country.name}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className="flex items-center justify-center space-x-3 bg-white/5 border border-primary/30 p-4 rounded-sm hover:bg-primary/20 hover:border-primary transition-all cursor-default"
+              >
+                <span className="text-2xl">{country.flag}</span>
+                <span className="font-semibold text-sm md:text-base">{country.name}</span>
               </motion.div>
             ))}
           </div>
@@ -236,21 +457,11 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us */}
-      <section id="why-us" className="py-24 bg-secondary text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M0 40L40 0H20L0 20M40 40V20L20 40" stroke="currentColor" strokeWidth="2" fill="none"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)"/>
-          </svg>
-        </div>
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
+      <section id="why-us" className="py-24 bg-white relative">
+        <div className="container mx-auto px-4 md:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h4 className="text-primary font-bold tracking-wider uppercase mb-2">Our Advantage</h4>
-            <h2 className="text-4xl font-bold mb-4">Why Partner With Us</h2>
+            <h2 className="text-4xl font-bold text-secondary mb-4">Why Partner With Us</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -266,13 +477,87 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white/5 border border-white/10 p-8 rounded-sm hover:bg-white/10 transition-colors"
+                className="bg-muted border border-border p-8 rounded-sm hover:shadow-lg transition-shadow"
               >
                 <div className="text-primary mb-6">{feature.icon}</div>
-                <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                <p className="text-white/70 leading-relaxed">{feature.desc}</p>
+                <h3 className="text-xl font-bold text-secondary mb-3">{feature.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <div id="services"></div>
+
+      {/* NEW SECTION: PAYMENT TERMS */}
+      <section id="payment-terms" className="py-24 bg-muted">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h4 className="text-primary font-bold tracking-wider uppercase mb-2">Trade With Confidence</h4>
+            <h2 className="text-4xl font-bold text-secondary mb-4">Payment Terms & Trade Finance</h2>
+            <p className="text-muted-foreground text-lg">Transparent, secure, and internationally accepted transaction models.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-sm border-t-4 border-primary shadow-sm"
+            >
+              <CreditCard className="text-primary mb-4" size={32} />
+              <h3 className="text-xl font-bold text-secondary mb-3">Advance Payment</h3>
+              <p className="text-muted-foreground">All orders are processed on an advance payment basis ensuring a smooth and secure transaction process.</p>
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-white p-8 rounded-sm border-t-4 border-primary shadow-sm"
+            >
+              <Handshake className="text-primary mb-4" size={32} />
+              <h3 className="text-xl font-bold text-secondary mb-3">Flexible Balance Terms</h3>
+              <p className="text-muted-foreground">Balance payment terms are negotiable and finalized as per mutual agreement and order size.</p>
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-white p-8 rounded-sm border-t-4 border-primary shadow-sm"
+            >
+              <ShieldCheck className="text-primary mb-4" size={32} />
+              <h3 className="text-xl font-bold text-secondary mb-3">Secure Transactions</h3>
+              <p className="text-muted-foreground">We support wire transfer (T/T), Letter of Credit (L/C), and other internationally accepted payment modes.</p>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="bg-white p-8 rounded-sm border-t-4 border-primary shadow-sm md:col-span-2 lg:col-span-1 lg:col-start-2"
+            >
+              <FileText className="text-primary mb-4" size={32} />
+              <h3 className="text-xl font-bold text-secondary mb-3">Transparent Process</h3>
+              <p className="text-muted-foreground">Full documentation including Invoice, Packing List, Certificate of Origin, Phytosanitary Certificate, and Bill of Lading provided for every shipment.</p>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="bg-white p-8 rounded-sm border-t-4 border-primary shadow-sm md:col-span-2 lg:col-span-1 lg:col-start-3"
+            >
+              <Globe className="text-primary mb-4" size={32} />
+              <h3 className="text-xl font-bold text-secondary mb-3">Trust & Reliability</h3>
+              <p className="text-muted-foreground">Our transparent terms and consistent track record have made us the preferred export partner for buyers across 18+ countries.</p>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -304,7 +589,7 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="font-bold text-secondary mb-1">Phone</h4>
-                    <p className="text-muted-foreground">+91 98765 43210</p>
+                    <a href={phoneUrl} className="text-muted-foreground hover:text-primary transition-colors">{PHONE_NUMBER}</a>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -313,19 +598,27 @@ export default function Home() {
                   </div>
                   <div>
                     <h4 className="font-bold text-secondary mb-1">Email</h4>
-                    <p className="text-muted-foreground">exports@tiwaritrading.com</p>
+                    <a href="mailto:exports@tiwaritrading.com" className="text-muted-foreground hover:text-primary transition-colors">exports@tiwaritrading.com</a>
                   </div>
                 </div>
               </div>
 
-              <a 
-                href={whatsappUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-4 px-6 rounded-sm font-bold text-lg transition-colors flex items-center justify-center shadow-lg hover:shadow-xl"
-              >
-                <FaWhatsapp className="mr-2 text-2xl" /> Chat on WhatsApp
-              </a>
+              <div className="space-y-4">
+                <a 
+                  href={phoneUrl}
+                  className="w-full bg-secondary hover:bg-secondary/90 text-white py-4 px-6 rounded-sm font-bold text-lg transition-colors flex items-center justify-center shadow-md"
+                >
+                  <Phone className="mr-2" size={24} /> Call Now
+                </a>
+                <a 
+                  href={whatsappUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white py-4 px-6 rounded-sm font-bold text-lg transition-colors flex items-center justify-center shadow-md"
+                >
+                  <FaWhatsapp className="mr-2 text-2xl" /> Chat on WhatsApp
+                </a>
+              </div>
             </div>
 
             <motion.div 
@@ -358,7 +651,7 @@ export default function Home() {
                   <label className="text-sm font-semibold text-secondary">Message / Requirement Details</label>
                   <textarea rows={5} className="w-full p-4 border border-border bg-white rounded-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none" placeholder="Please mention products of interest, required quantity, and destination port..."></textarea>
                 </div>
-                <button type="submit" className="bg-secondary text-white hover:bg-secondary/90 w-full py-4 rounded-sm font-bold text-lg transition-colors">
+                <button type="submit" className="bg-primary text-secondary hover:bg-primary/90 w-full py-4 rounded-sm font-bold text-lg transition-colors">
                   Send Inquiry
                 </button>
               </form>
@@ -392,10 +685,10 @@ export default function Home() {
             <div>
               <h4 className="text-lg font-bold text-white mb-6">Quick Links</h4>
               <ul className="space-y-3">
-                {['Home', 'About Us', 'Our Products', 'Why Choose Us', 'Export Services', 'Contact'].map((link) => (
-                  <li key={link}>
-                    <a href={`#${link.split(' ')[0].toLowerCase()}`} className="hover:text-primary transition-colors flex items-center">
-                      <ChevronRight size={16} className="mr-2" /> {link}
+                {navLinks.map((link) => (
+                  <li key={link.name}>
+                    <a href={`#${link.id}`} className="hover:text-primary transition-colors flex items-center">
+                      <ChevronRight size={16} className="mr-2" /> {link.name}
                     </a>
                   </li>
                 ))}
@@ -405,10 +698,10 @@ export default function Home() {
             <div>
               <h4 className="text-lg font-bold text-white mb-6">Our Products</h4>
               <ul className="space-y-3">
-                {['Premium Onion', 'Green Chilli', 'Millets', 'Fresh Ginger', 'Garlic Bundles'].map((prod) => (
-                  <li key={prod}>
-                    <a href="#products" className="hover:text-primary transition-colors flex items-center">
-                      <ChevronRight size={16} className="mr-2" /> {prod}
+                {categories.slice(0, 6).map((cat) => (
+                  <li key={cat.id}>
+                    <a href="#products" onClick={() => setActiveCategory(cat)} className="hover:text-primary transition-colors flex items-center">
+                      <ChevronRight size={16} className="mr-2" /> {cat.name}
                     </a>
                   </li>
                 ))}

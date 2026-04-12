@@ -36,3 +36,75 @@ id = "zUNAO_XJWVDF4lTdFWZHY"
 uri = "file://artifacts/tiwari-trading/src/assets/images/export.png"
 type = "image"
 title = "Export shipping"
+
+[[generated]]
+id = "bdzlJY-3XvQ8IHMljv8Ig"
+uri = "file://artifacts/tiwari-trading/src/assets/images/cereals.png"
+type = "image"
+title = "Cereals and pulses in bowls"
+
+[[generated]]
+id = "N_eJN3_m-lg3x4qLuWStE"
+uri = "file://artifacts/tiwari-trading/src/assets/images/spices.png"
+type = "image"
+title = "Colorful Indian spices"
+
+[[generated]]
+id = "yWoRCPH9-gOzCMPWNmHt_"
+uri = "file://artifacts/tiwari-trading/src/assets/images/oilseeds.png"
+type = "image"
+title = "Oilseeds and oil"
+
+[[generated]]
+id = "kGcAD5yf92Y04uKjNJoU6"
+uri = "file://artifacts/tiwari-trading/src/assets/images/fruits.png"
+type = "image"
+title = "Vibrant tropical fruits"
+
+[[generated]]
+id = "PhZx5j-NfpLz7YtuK0DBw"
+uri = "file://artifacts/tiwari-trading/src/assets/images/vegetables.png"
+type = "image"
+title = "Fresh colorful vegetables"
+
+[[generated]]
+id = "ZjjMqLIUzYkfMH9oqwpGN"
+uri = "file://artifacts/tiwari-trading/src/assets/images/plantation.png"
+type = "image"
+title = "Tea and coffee beans"
+
+[[generated]]
+id = "9qzcwi2olYw0vRL-OOTfl"
+uri = "file://artifacts/tiwari-trading/src/assets/images/sugar.png"
+type = "image"
+title = "Sugar and jaggery blocks"
+
+[[generated]]
+id = "rpsJOsSKBXdMIQA7qu4-_"
+uri = "file://artifacts/tiwari-trading/src/assets/images/nuts.png"
+type = "image"
+title = "Nuts and dry fruits"
+
+[[generated]]
+id = "ubfJM0KKg3hJt7R2FTvhR"
+uri = "file://artifacts/tiwari-trading/src/assets/images/marine.png"
+type = "image"
+title = "Fresh seafood on ice"
+
+[[generated]]
+id = "LsMnVhwMRGuuAeBM4AW_x"
+uri = "file://artifacts/tiwari-trading/src/assets/images/processed.png"
+type = "image"
+title = "Indian processed foods"
+
+[[generated]]
+id = "ExJetie2yDYxutz3zCHyX"
+uri = "file://attached_assets/generated_images/generated_image_0.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "kQ061pcwPvKOYwIX-Iwbi"
+uri = "file://attached_assets/generated_images/generated_image_1.png"
+type = "image"
+title = "generated_image"
