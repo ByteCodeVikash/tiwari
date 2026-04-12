@@ -253,36 +253,95 @@ export default function Home() {
           </motion.div>
         ))}
 
-        <div className="relative z-20 text-center px-4 max-w-4xl mx-auto">
-          <motion.h1 
+        <div className="relative z-20 text-center px-4 max-w-5xl mx-auto">
+
+          {/* Top trade badge strip */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.7 }}
+            className="flex items-center justify-center gap-3 mb-8 flex-wrap"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/60 bg-primary/15 backdrop-blur-sm text-white text-sm font-semibold tracking-wide">
+              🇮🇳 Domestic Supply Across India
+            </span>
+            <span className="text-white/40 text-lg hidden sm:inline">•</span>
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white text-sm font-semibold tracking-wide">
+              🌍 International Export Worldwide
+            </span>
+          </motion.div>
+
+          {/* Main headline */}
+          <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-5 leading-tight"
           >
-            From Indian Farms to <span className="text-primary">Global Markets</span>
+            From Indian Farms to{' '}
+            <span className="text-primary">Global Markets</span>
           </motion.h1>
-          <motion.p 
+
+          {/* Subheading */}
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-xl md:text-2xl text-white/90 mb-10 font-light"
+            transition={{ delay: 0.35, duration: 0.8 }}
+            className="text-base sm:text-lg md:text-xl text-primary font-semibold mb-4 tracking-wide uppercase"
           >
-            Freshness, Quality & Trust — Delivered Worldwide
+            Premium Agricultural Products &nbsp;|&nbsp; Domestic Supply Across India &amp; Export Worldwide
           </motion.p>
-          <motion.div 
+
+          {/* Trade description */}
+          <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="text-base md:text-lg text-white/80 mb-10 max-w-3xl mx-auto leading-relaxed font-light"
+          >
+            We deal in both Domestic and International Trade — delivering quality products across India and exporting to global markets with trust and reliability.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.65, duration: 0.8 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <a href="#contact" className="w-full sm:w-auto bg-primary text-secondary hover:bg-primary/90 px-8 py-4 rounded-sm font-semibold text-lg transition-colors flex items-center justify-center group">
+            <a
+              href="#contact"
+              className="w-full sm:w-auto bg-primary text-secondary hover:bg-primary/90 px-8 py-4 rounded-sm font-bold text-lg transition-all duration-300 flex items-center justify-center group shadow-lg hover:shadow-primary/30 hover:shadow-xl"
+            >
               Get Quote
               <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
             </a>
-            <a href="#products" className="w-full sm:w-auto border-2 border-white text-white hover:bg-white hover:text-secondary px-8 py-4 rounded-sm font-semibold text-lg transition-colors flex items-center justify-center">
-              Our Products
+            <a
+              href="#contact"
+              className="w-full sm:w-auto border-2 border-white text-white hover:bg-white hover:text-secondary px-8 py-4 rounded-sm font-bold text-lg transition-all duration-300 flex items-center justify-center"
+            >
+              Contact Us
             </a>
+          </motion.div>
+
+          {/* Slide indicator dots */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 0.8 }}
+            className="flex items-center justify-center gap-2 mt-12"
+          >
+            {slideImages.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentSlide(i)}
+                className={`rounded-full transition-all duration-500 ${
+                  i === currentSlide
+                    ? 'w-8 h-2 bg-primary'
+                    : 'w-2 h-2 bg-white/40 hover:bg-white/70'
+                }`}
+              />
+            ))}
           </motion.div>
         </div>
       </section>
